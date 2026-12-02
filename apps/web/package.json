@@ -4,9 +4,9 @@
 	"version": "0.0.0",
 	"private": true,
 	"scripts": {
-		"dev": "NODE_ENV=development bun server.ts",
+		"dev": "NODE_ENV=development node --env-file-if-exists=.env server.ts",
 		"build": "react-router build",
-		"start": "PORT=3000 bun server.ts",
+		"start": "PORT=3000 node --env-file-if-exists=.env server.ts",
 		"lint": "oxlint -c .oxlintrc.json --threads=1 --format default",
 		"typecheck": "react-router typegen && tsc --noEmit --singleThreaded"
 	},
