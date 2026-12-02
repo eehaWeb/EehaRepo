@@ -1,0 +1,7 @@
+import { useState } from 'react';
+import { Link } from 'react-router';
+import { Heart } from 'lucide-react';
+import type { Product } from '@/api/ecommerce-api';
+import { useAuth } from '@/hooks/use-auth';
+import { pocketbaseClient as pb } from '@/lib/pocketbase-client';
+export function WishlistButton({product:p}:{product:Product}){const {user,isLoading}=useAuth();const [busy,setBusy]=useState(false);const [saved,setSaved]=useState(false);const [error,setError]=useState('');if(!user)return <Link className="text-link" style={{display:'inline-flex',gap:8,margin:'15px 0'}} to="/account"><Heart size={16}/>{isLoading?'Loading favourites…':'Sign in to save your favourites'}</Link>;return <div><button className="button outline" disabled={busy||saved} onClick={async()=>{setBusy(true);setError('');try{const filter=pb.filter('owner = {:owner} && product_id = {:product}',{owner:user.id,product:p.id});const found=await pb.collection('wishlist').getList(1,1,{filter});if(!found.items.length)await pb.collection('wishlist').create({owner:user.id,product_id:p.id,handle:p.url_handle,title:p.title,image:p.image});setSaved(true);}catch{setError('Could not save your favourite. Please try again.');}finally{setBusy(false);}}}><Heart size={16}/>{saved?'Saved to favourites':busy?'Saving…':'Save to favourites'}</button>{saved&&<Link className="text-link" style={{marginLeft:15}} to="/account">View favourites</Link>}{error&&<p className="error-message" role="alert">{error}</p>}</div>;}

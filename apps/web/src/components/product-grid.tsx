@@ -1,0 +1,5 @@
+import { Link } from 'react-router';
+import { ArrowUpRight } from 'lucide-react';
+import type { ProductListItem } from '@/api/ecommerce-api';
+import { productCategory } from '@/lib/product-category';
+export function ProductGrid({products}:{products:ProductListItem[]}){return <div className="product-grid">{products.filter(p=>p.url_handle&&p.type.value!=='subscription').map((p,i)=><Link to={`/product/${p.url_handle}`} key={p.id} className="product-card"><div className="product-image">{p.image?<img src={p.image} alt={p.title} loading="lazy"/>:<span>Eeha</span>}<span className="product-index">{String(i+1).padStart(2,'0')}</span>{p.ribbon_text&&<span className="product-ribbon">{p.ribbon_text}</span>}<span className="product-arrow"><ArrowUpRight size={20}/></span></div><p className="eyebrow">{productCategory(p)}</p><div className="product-title"><h3>{p.title}</h3><span>{p.variants.length&&p.variants.every(v=>v.donation)?'Choose amount':p.price_formatted}</span></div>{!p.purchasable&&<small>Currently unavailable</small>}</Link>)}</div>;}

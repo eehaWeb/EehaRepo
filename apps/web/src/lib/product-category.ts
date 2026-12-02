@@ -1,0 +1,2 @@
+import type { ProductListItem } from '@/api/ecommerce-api';
+export function productCategory(p:ProductListItem):string {const s=(p.title+' '+p.subtitle).toLowerCase();if(/lip|foundation|mascara|blush|eyeshadow|eyeliner|concealer|powder|makeup|cosmetic|bronzer|highlighter|primer/.test(s))return 'Cosmetics';if(/hair|shampoo|conditioner/.test(s))return 'Hair care';if(/shirt|trouser|dress|cotton|clothing|jeans|tee/.test(s))return 'Clothing';return 'Skincare';}
