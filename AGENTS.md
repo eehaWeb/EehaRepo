@@ -21,3 +21,10 @@ Stop and report a warning before implementing or pushing if a change would:
 - commit environment secrets or generated deployment folders
 - change the build/start commands or deployment root
 - alter checkout success/cancel URLs or payment redirects
+
+## Hostinger Horizons pipeline
+
+- Do not deploy directly from `main` unless a GitHub verification check has passed.
+- Keep production publishing as a Hostinger action; UI changes must be previewed in Hostinger before Publish.
+- Preserve Hostinger catalog IDs, ecommerce API URLs, checkout routes, database records, PocketBase/server contracts, and analytics tracking.
+- Do not add custom deployment scripts that replace or overwrite Hostinger-managed backend resources.
