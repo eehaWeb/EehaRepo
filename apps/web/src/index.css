@@ -3,17 +3,17 @@
 @tailwind utilities;
 @layer base{
   :root{
-    --background:190 70% 96%;
+    --background:196 69% 76%;
     --foreground:205 32% 24%;
-    --card:190 65% 99%;
+    --card:196 65% 96%;
     --card-foreground:205 32% 24%;
-    --popover:190 65% 99%;
+    --popover:196 65% 99%;
     --popover-foreground:205 32% 24%;
     --primary:201 63% 63%;
     --primary-foreground:0 0% 100%;
-    --secondary:190 58% 88%;
+    --secondary:196 58% 88%;
     --secondary-foreground:205 32% 24%;
-    --muted:190 48% 92%;
+    --muted:196 48% 92%;
     --muted-foreground:205 20% 42%;
     --accent:192 67% 78%;
     --accent-foreground:205 32% 24%;
@@ -273,7 +273,7 @@ p {
   grid-template-columns: 1fr;
   align-items: center;
   row-gap: 24px;
-  background: radial-gradient(circle at 85% 15%, hsl(var(--secondary) /. 5), transparent 45%), radial-gradient(circle at 10% 90%, hsl(var(--accent) /. 18), transparent 40%);
+  background: hsl(var(--background));
 }
 
 .hero-title {
