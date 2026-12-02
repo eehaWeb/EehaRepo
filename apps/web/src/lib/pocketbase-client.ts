@@ -1,6 +1,8 @@
 import PocketBase, { type SendOptions } from 'pocketbase';
 
-const POCKETBASE_API_URL = '/hcgi/platform';
+const POCKETBASE_API_URL = typeof window === 'undefined'
+	? 'https://eeha.in'
+	: window.location.origin;
 
 const pocketbaseClient = new PocketBase(POCKETBASE_API_URL);
 

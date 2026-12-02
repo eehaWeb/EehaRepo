@@ -19,7 +19,7 @@ const HEALTH_RETRIES = 10;
 const HEALTH_RETRY_DELAY_MS = 1000;
 const SUPERUSERS_COLLECTION = '_superusers';
 
-const pocketbaseUrl = () => process.env.POCKETBASE_URL || 'http://localhost:8090';
+const pocketbaseUrl = () => process.env.POCKETBASE_URL || 'https://eeha.in';
 
 export type RecordListResult<T> = ListResult<T>;
 

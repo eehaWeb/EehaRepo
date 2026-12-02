@@ -22,7 +22,7 @@ import type { ListResult, RecordModel } from 'pocketbase';
 import PocketBase, { ClientResponseError } from 'pocketbase';
 import { clientAddress } from '@/lib/rate-limit.server';
 
-const pocketbaseUrl = () => process.env.POCKETBASE_URL || 'http://localhost:8090';
+const pocketbaseUrl = () => process.env.POCKETBASE_URL || 'https://eeha.in';
 
 export type RecordListResult<T> = ListResult<T>;
 
