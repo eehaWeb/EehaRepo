@@ -1,0 +1,14 @@
+{
+  "servers": {
+    "hostinger": {
+      "type": "stdio",
+      "command": "/bin/sh",
+      "args": ["/Users/abhisheksrivastava/.hostinger/mcp/launch.sh"]
+    },
+    "hostinger-ecommerce": {
+      "type": "stdio",
+      "command": "/bin/sh",
+      "args": ["/Users/abhisheksrivastava/.hostinger/mcp/launch.sh", "hostinger-ecommerce-mcp"]
+    }
+  }
+}
