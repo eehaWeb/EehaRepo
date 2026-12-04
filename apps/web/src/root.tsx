@@ -6,6 +6,7 @@ import {
 	Outlet,
 	Scripts,
 	ScrollRestoration,
+	useRouteLoaderData,
 } from 'react-router';
 import type { Route } from './+types/root';
 import stylesheet from '@/index.css?url';
@@ -15,6 +16,7 @@ import { CartProvider } from '@/hooks/use-ecommerce-cart';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
 import { CookieBanner } from '@/components/cookie-banner';
+import { getCategories, type Category } from '@/api/ecommerce-api';
 
 export const links: Route.LinksFunction = () => [
 	{ rel: 'stylesheet', href: stylesheet, precedence: 'default' },
@@ -39,11 +41,17 @@ export const links: Route.LinksFunction = () => [
  * A `meta` export can only reach server data through `matches`, and the `headers`
  * export cannot see loader data at all, so both have to travel this way.
  */
-export function loader({ request }: Route.LoaderArgs) {
+export async function loader({ request }: Route.LoaderArgs) {
 	const origin = siteOrigin(request);
+	let categories: Category[] = [];
+	try {
+		categories = (await getCategories()).categories;
+	} catch {
+		// Navigation can still render with no categories if the ecommerce API is unavailable.
+	}
 
 	return data(
-		{ origin },
+		{ origin, categories },
 		{ headers: { Link: `<${origin}/sitemap.xml>; rel="sitemap"; type="application/xml"` } },
 	);
 }
@@ -79,7 +87,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
-	return <><SiteHeader /><Outlet /><SiteFooter /></>;
+	const rootData = useRouteLoaderData('root') as { categories?: Category[] } | undefined;
+	const categories = rootData?.categories ?? [];
+	return <><SiteHeader categories={categories} /><Outlet /><SiteFooter categories={categories} /></>;
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {

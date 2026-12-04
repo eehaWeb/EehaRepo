@@ -82,13 +82,30 @@ export function useEcommerceCheckout() {
 				return;
 			}
 
+			const orderReference = `EEHA-${Date.now().toString().slice(-10)}`;
+			const pendingOrder = {
+				orderReference,
+				items: lines.map(line => ({
+					title: line.title,
+					variantTitle: line.variantTitle ?? null,
+					quantity: line.quantity,
+					priceInCents: line.priceInCents,
+					image: line.image,
+				})),
+				totalInCents: lines.reduce((total, line) => total + line.priceInCents * line.quantity, 0),
+				currencyCode: lines[0]?.currencyInfo?.code ?? 'INR',
+				customerExternalId: customer?.external_id ?? null,
+			};
+			localStorage.setItem('eeha-pending-order', JSON.stringify(pendingOrder));
+
+			const successSeparator = successPath.includes('?') ? '&' : '?';
 			const { url } = await initializeCheckout({
 				items: lines.map(line => ({
 					variant_id: line.variantId,
 					quantity: line.quantity,
 					...(line.donationAmountInCents ? { donation_amount: line.donationAmountInCents } : {}),
 				})),
-				successUrl: `${window.location.origin}${successPath}`,
+				successUrl: `${window.location.origin}${successPath}${successSeparator}order=${encodeURIComponent(orderReference)}`,
 				cancelUrl: `${window.location.origin}${cancelPath}`,
 				locale,
 				customer,

@@ -1144,6 +1144,148 @@ p {
   letter-spacing: .06em;
 }
 
+.nav-category {
+  position: relative;
+}
+
+.nav-category-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 2px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+  font-weight: 700;
+}
+
+.nav-category-trigger:hover,
+.nav-category-trigger[aria-expanded='true'] {
+  color: hsl(var(--primary));
+  border-color: hsl(var(--primary));
+}
+
+.nav-category-menu {
+  position: fixed;
+  top: auto;
+  left: 5%;
+  right: 5%;
+  min-width: 0;
+  margin-top: 8px;
+  transform: translateY(8px);
+}
+
+.nav-category-menu[data-open='true'] {
+  transform: translateY(0);
+}
+
+.nav-category-menu a {
+  display: block;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: .6rem;
+  white-space: nowrap;
+}
+
+.nav-category-menu a:hover {
+  background: hsl(var(--secondary));
+  color: hsl(var(--foreground));
+}
+
+.account-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 24px 0 36px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid hsl(var(--border));
+  flex-wrap: wrap;
+}
+
+.account-tabs button {
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: hsl(var(--muted-foreground));
+  padding: 10px 16px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.account-tabs button[aria-selected='true'] {
+  background: hsl(var(--primary));
+  color: #fff;
+}
+
+.account-tabs .signout-tab {
+  margin-left: 0;
+  color: hsl(var(--destructive));
+}
+
+.account-orders {
+  min-height: 260px;
+}
+
+.order-list {
+  display: grid;
+  gap: 16px;
+}
+
+.order-card {
+  padding: 18px;
+  border: 2px solid hsl(var(--border));
+  border-radius: 1.25rem;
+  background: #fff;
+}
+
+.order-card-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: start;
+}
+
+.order-card-head .eyebrow {
+  color: hsl(var(--accent));
+  margin-bottom: 6px;
+}
+
+.order-card-head h3 {
+  margin: 0;
+  font-family: 'Nunito', sans-serif;
+  font-size: 16px;
+}
+
+.order-card-head time {
+  color: hsl(var(--muted-foreground));
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.order-items {
+  margin: 18px 0;
+  padding: 14px 0;
+  border-top: 1px solid hsl(var(--border));
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.order-items p {
+  margin: 5px 0;
+  font-weight: 600;
+}
+
+.order-total {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  font-weight: 800;
+}
+
+.account-empty {
+  max-width: 100%;
+}
 @media (min-width: 1500px) {
   .hero {
     padding-top: 90px;
