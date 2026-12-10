@@ -65,6 +65,15 @@ type Pages = {
   "/api/shadowfax/webhook": {
     params: {};
   };
+  "/api/razorpay/order": {
+    params: {};
+  };
+  "/api/razorpay/verify": {
+    params: {};
+  };
+  "/api/razorpay/webhook": {
+    params: {};
+  };
   "/api/*": {
     params: {
       "*": string;
@@ -75,7 +84,7 @@ type Pages = {
 type RouteFiles = {
   "root.tsx": | {
     id: "root";
-    page: "/" | "/shop" | "/product/:handle" | "/cart" | "/checkout/success" | "/checkout/cancelled" | "/help" | "/track" | "/account" | "/sitemap.xml" | "/robots.txt" | "/api/health" | "/api/shadowfax/serviceability/:pincode" | "/api/shadowfax/track/:awb?" | "/api/shadowfax/shipments" | "/api/shadowfax/webhook" | "/api/*";
+    page: "/" | "/shop" | "/product/:handle" | "/cart" | "/checkout/success" | "/checkout/cancelled" | "/help" | "/track" | "/account" | "/sitemap.xml" | "/robots.txt" | "/api/health" | "/api/shadowfax/serviceability/:pincode" | "/api/shadowfax/track/:awb?" | "/api/shadowfax/shipments" | "/api/shadowfax/webhook" | "/api/razorpay/order" | "/api/razorpay/verify" | "/api/razorpay/webhook" | "/api/*";
   };
   "routes/home.tsx": | {
     id: "routes/home";
@@ -141,6 +150,18 @@ type RouteFiles = {
     id: "routes/api.shadowfax.webhook";
     page: | "/api/shadowfax/webhook";
   };
+  "routes/api.razorpay.order.ts": | {
+    id: "routes/api.razorpay.order";
+    page: | "/api/razorpay/order";
+  };
+  "routes/api.razorpay.verify.ts": | {
+    id: "routes/api.razorpay.verify";
+    page: | "/api/razorpay/verify";
+  };
+  "routes/api.razorpay.webhook.ts": | {
+    id: "routes/api.razorpay.webhook";
+    page: | "/api/razorpay/webhook";
+  };
   "routes/api.$.ts": | {
     id: "routes/api.$";
     page: | "/api/*";
@@ -165,5 +186,8 @@ type RouteModules = {
   "routes/api.shadowfax.track": typeof import("./src/routes/api.shadowfax.track.ts");
   "routes/api.shadowfax.shipments": typeof import("./src/routes/api.shadowfax.shipments.ts");
   "routes/api.shadowfax.webhook": typeof import("./src/routes/api.shadowfax.webhook.ts");
+  "routes/api.razorpay.order": typeof import("./src/routes/api.razorpay.order.ts");
+  "routes/api.razorpay.verify": typeof import("./src/routes/api.razorpay.verify.ts");
+  "routes/api.razorpay.webhook": typeof import("./src/routes/api.razorpay.webhook.ts");
   "routes/api.$": typeof import("./src/routes/api.$.ts");
 };

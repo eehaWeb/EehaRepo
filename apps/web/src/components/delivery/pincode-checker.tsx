@@ -14,7 +14,13 @@ type ServiceabilityResult = {
 	message: string;
 };
 
-export function PincodeChecker({ compact = false }: { compact?: boolean }) {
+export function PincodeChecker({
+	compact = false,
+	pincodeOverride,
+}: {
+	compact?: boolean;
+	pincodeOverride?: string;
+}) {
 	const [pincode, setPincode] = useState('');
 	const [busy, setBusy] = useState(false);
 	const [error, setError] = useState('');
@@ -57,6 +63,12 @@ export function PincodeChecker({ compact = false }: { compact?: boolean }) {
 	}, []);
 
 	useEffect(() => {
+		const candidate = pincodeOverride?.trim() || '';
+		if (PINCODE_RE.test(candidate)) {
+			setPincode(candidate);
+			void runCheck(candidate);
+			return;
+		}
 		try {
 			const saved = localStorage.getItem(STORAGE_KEY) || '';
 			if (PINCODE_RE.test(saved)) {
@@ -66,7 +78,7 @@ export function PincodeChecker({ compact = false }: { compact?: boolean }) {
 		} catch {
 			// Ignore storage errors.
 		}
-	}, [runCheck]);
+	}, [pincodeOverride, runCheck]);
 
 	return (
 		<div className={compact ? 'delivery-box delivery-box-compact' : 'delivery-box'}>

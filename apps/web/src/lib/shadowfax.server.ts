@@ -123,12 +123,104 @@ const shadowfaxHeaders = (token: string, includeJson = false): Record<string, st
 	...(includeJson ? { 'Content-Type': 'application/json' } : {}),
 });
 
+const isDemoEnabled = () =>
+	process.env.NODE_ENV === 'development' || process.env.SHADOWFAX_DEMO_MODE === 'true';
+
+const DEMO_TRACKING_ORDERS: Record<string, Omit<ShadowfaxTrackingResponse, 'configured' | 'partner'>> = {
+	SF9012345678: {
+		awb: 'SF9012345678',
+		orderReference: 'EEHA-2026120101',
+		status: 'delivered',
+		statusDisplay: 'Delivered (Demo)',
+		destinationPincode: 560038,
+		lastUpdatedAt: '2026-12-03T15:20:00Z',
+		message: 'Demo tracking timeline (configure SHADOWFAX_TOKEN for live Shadowfax updates).',
+		events: [
+			{
+				statusId: 'picked',
+				status: 'Picked Up',
+				location: 'BENGALURU ORIGIN HUB',
+				remarks: 'Parcel collected from Eeha fulfilment studio',
+				created: '2026-12-01T11:15:00Z',
+			},
+			{
+				statusId: 'recd_at_fwd_hub',
+				status: 'Received At Forward Hub',
+				location: 'INDIRANAGAR HUB, BENGALURU',
+				remarks: 'Sorted for local delivery',
+				created: '2026-12-02T20:40:00Z',
+			},
+			{
+				statusId: 'out_for_delivery',
+				status: 'Out For Delivery',
+				location: 'INDIRANAGAR, BENGALURU',
+				remarks: 'Rider assigned for doorstep delivery',
+				created: '2026-12-03T09:10:00Z',
+			},
+			{
+				statusId: 'delivered',
+				status: 'Delivered',
+				location: 'BENGALURU 560038',
+				remarks: 'Delivered to recipient',
+				created: '2026-12-03T15:20:00Z',
+			},
+		],
+	},
+	SF9087654321: {
+		awb: 'SF9087654321',
+		orderReference: 'EEHA-2026120802',
+		status: 'out_for_delivery',
+		statusDisplay: 'Out For Delivery (Demo)',
+		destinationPincode: 400051,
+		lastUpdatedAt: '2026-12-10T09:30:00Z',
+		message: 'Demo tracking timeline (configure SHADOWFAX_TOKEN for live Shadowfax updates).',
+		events: [
+			{
+				statusId: 'picked',
+				status: 'Picked Up',
+				location: 'BENGALURU ORIGIN HUB',
+				remarks: 'Parcel collected from Eeha fulfilment studio',
+				created: '2026-12-08T12:00:00Z',
+			},
+			{
+				statusId: 'in_transit',
+				status: 'In Transit',
+				location: 'MUMBAI GATEWAY HUB',
+				remarks: 'Arrived at destination city hub',
+				created: '2026-12-09T21:15:00Z',
+			},
+			{
+				statusId: 'out_for_delivery',
+				status: 'Out For Delivery',
+				location: 'BKC, MUMBAI 400051',
+				remarks: 'Scheduled for delivery today',
+				created: '2026-12-10T09:30:00Z',
+			},
+		],
+	},
+};
+
 /** Checks Shadowfax forward delivery serviceability for a 6-digit Indian PIN code. */
 export async function checkShadowfaxServiceability(rawPincode: string): Promise<ShadowfaxServiceabilityResponse> {
 	const pincode = rawPincode.trim();
 	const token = getToken();
 
 	if (!token) {
+		if (isDemoEnabled()) {
+			const unserviceable = pincode === '999999' || pincode === '000000';
+			return {
+				configured: true,
+				partner: 'Shadowfax',
+				pincode,
+				serviceable: !unserviceable,
+				services: unserviceable ? [] : ['Regular', 'Surface'],
+				estimatedDays: unserviceable ? null : '2–4 business days',
+				message: unserviceable
+					? `Demo mode: ${pincode} is outside the Shadowfax demo network.`
+					: `Demo mode: Shadowfax delivers to ${pincode} (Regular, Surface).`,
+			};
+		}
+
 		return {
 			configured: false,
 			partner: 'Shadowfax',
@@ -175,6 +267,55 @@ export async function trackShadowfaxShipment(rawAwb: string): Promise<ShadowfaxT
 	const token = getToken();
 
 	if (!token) {
+		if (isDemoEnabled()) {
+			const upper = awb.toUpperCase();
+			const preset = DEMO_TRACKING_ORDERS[upper];
+			if (preset) {
+				return {
+					configured: true,
+					partner: 'Shadowfax',
+					...preset,
+				};
+			}
+			if (upper === 'NOTFOUND' || upper === 'INVALID') {
+				return {
+					configured: true,
+					partner: 'Shadowfax',
+					awb,
+					status: 'not_found',
+					statusDisplay: 'Shipment not found (Demo)',
+					events: [],
+					message: `No Shadowfax shipment found for AWB ${awb}. Try SF9012345678 or SF9087654321.`,
+				};
+			}
+			return {
+				configured: true,
+				partner: 'Shadowfax',
+				awb,
+				status: 'in_transit',
+				statusDisplay: 'In Transit (Demo)',
+				destinationPincode: 560001,
+				lastUpdatedAt: new Date().toISOString(),
+				message: 'Demo tracking timeline. Try SF9012345678 or SF9087654321 for full sample orders.',
+				events: [
+					{
+						statusId: 'picked',
+						status: 'Picked Up',
+						location: 'BENGALURU ORIGIN HUB',
+						remarks: 'Parcel collected from Eeha studio',
+						created: new Date(Date.now() - 36 * 60 * 60 * 1000).toISOString(),
+					},
+					{
+						statusId: 'in_transit',
+						status: 'In Transit',
+						location: 'TRANSIT SORTING FACILITY',
+						remarks: 'En route to destination city',
+						created: new Date(Date.now() - 8 * 60 * 60 * 1000).toISOString(),
+					},
+				],
+			};
+		}
+
 		return {
 			configured: false,
 			partner: 'Shadowfax',

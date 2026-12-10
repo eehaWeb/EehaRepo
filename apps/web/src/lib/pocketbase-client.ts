@@ -1,8 +1,14 @@
 import PocketBase, { type SendOptions } from 'pocketbase';
 
+const isLocalWebDev = typeof window !== 'undefined'
+	&& (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+	&& window.location.port === '3000';
+
 const POCKETBASE_API_URL = typeof window === 'undefined'
-	? 'https://eeha.in'
-	: window.location.origin;
+	? (process.env.POCKETBASE_URL || 'https://eeha.in')
+	: isLocalWebDev
+		? 'http://localhost:8090'
+		: window.location.origin;
 
 const pocketbaseClient = new PocketBase(POCKETBASE_API_URL);
 

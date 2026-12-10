@@ -17,6 +17,7 @@ type CheckoutOptions = {
 	locale?: string;
 	successPath?: string;
 	cancelPath?: string;
+	shippingAddress?: unknown;
 };
 
 const findShortages = async (lines: CartLine[]): Promise<StockShortage[]> => {
@@ -63,6 +64,7 @@ export function useEcommerceCheckout() {
 		locale,
 		successPath = '/checkout/success',
 		cancelPath = '/checkout/cancelled',
+		shippingAddress,
 	}: CheckoutOptions = {}) => {
 		if (!lines.length) {
 			return;
@@ -95,10 +97,28 @@ export function useEcommerceCheckout() {
 				totalInCents: lines.reduce((total, line) => total + line.priceInCents * line.quantity, 0),
 				currencyCode: lines[0]?.currencyInfo?.code ?? 'INR',
 				customerExternalId: customer?.external_id ?? null,
+				shippingAddress: shippingAddress ?? null,
 			};
 			localStorage.setItem('eeha-pending-order', JSON.stringify(pendingOrder));
 
+			const isLocalHost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+			const isDemoOnlyCart = lines.every(line => line.variantId.startsWith('demo-'));
+			const hasDemoItems = lines.some(line => line.variantId.startsWith('demo-'));
+
+			if (hasDemoItems && !isDemoOnlyCart) {
+				throw new Error('Remove demo items from your bag before checking out real store products.');
+			}
+
 			const successSeparator = successPath.includes('?') ? '&' : '?';
+			if (isDemoOnlyCart) {
+				if (!isLocalHost) {
+					throw new Error('Demo items are only available for local testing.');
+				}
+				setStatus('redirecting');
+				window.location.href = `${successPath}${successSeparator}order=${encodeURIComponent(orderReference)}`;
+				return;
+			}
+
 			const { url } = await initializeCheckout({
 				items: lines.map(line => ({
 					variant_id: line.variantId,

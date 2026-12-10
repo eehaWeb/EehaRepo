@@ -19,28 +19,45 @@ export function CheckoutResult({ success }: { success: boolean }) {
 			try {
 				const pending = JSON.parse(raw);
 				const orderReference = params.get('order') || pending.orderReference;
+				const paymentId = params.get('payment_id') || pending.paymentId || undefined;
+				const paymentMethod = params.get('gateway') === 'razorpay'
+					? 'Razorpay'
+					: pending.paymentMethod || 'Hostinger Checkout';
+				const orderStatus = paymentMethod === 'Razorpay' ? 'Paid' : 'Confirmed';
 				const history = JSON.parse(localStorage.getItem('eeha-order-history') || '[]');
 				const order = {
 					orderReference,
-					status: 'Confirmed',
+					status: orderStatus,
 					items: pending.items,
 					totalInCents: pending.totalInCents,
 					currencyCode: pending.currencyCode,
 					created: new Date().toISOString(),
+					customerExternalId: pending.customerExternalId ?? null,
+					shippingAddress: pending.shippingAddress ?? null,
+					deliveryPartner: 'Shadowfax',
+					paymentMethod,
+					...(paymentId ? { paymentId } : {}),
 				};
 				if (!history.some((entry: { orderReference?: string }) => entry.orderReference === orderReference)) {
 					localStorage.setItem('eeha-order-history', JSON.stringify([order, ...history].slice(0, 50)));
 				}
 
 				if (isAuthed && user?.id && pending.customerExternalId === user.id) {
-					void pb.collection('orders').create({
+					const baseRecord = {
 						owner: user.id,
 						order_reference: orderReference,
-						status: 'Confirmed',
+						status: orderStatus,
 						total_cents: pending.totalInCents,
 						currency_code: pending.currencyCode,
 						items: pending.items,
-					}).catch(() => {});
+					};
+					void pb.collection('orders').create({
+						...baseRecord,
+						...(pending.shippingAddress ? { shipping_address: pending.shippingAddress } : {}),
+						delivery_partner: 'Shadowfax',
+						payment_method: paymentMethod,
+						...(paymentId ? { payment_id: paymentId } : {}),
+					}).catch(() => pb.collection('orders').create(baseRecord).catch(() => {}));
 				}
 			} catch {
 				// Keep the cart clear path working even if order history storage fails.

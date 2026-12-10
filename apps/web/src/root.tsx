@@ -11,6 +11,7 @@ import {
 import type { Route } from './+types/root';
 import stylesheet from '@/index.css?url';
 import { siteOrigin } from '@/lib/site-origin.server';
+import { MotionConfig } from 'framer-motion';
 import { HorizonsPreviewScripts } from './horizons-preview-scripts';
 import { CartProvider } from '@/hooks/use-ecommerce-cart';
 import { SiteHeader } from '@/components/site-header';
@@ -89,7 +90,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
 export default function App() {
 	const rootData = useRouteLoaderData('root') as { categories?: Category[] } | undefined;
 	const categories = rootData?.categories ?? [];
-	return <><SiteHeader categories={categories} /><Outlet /><SiteFooter categories={categories} /></>;
+	return (
+		<MotionConfig reducedMotion="user">
+			<SiteHeader categories={categories} />
+			<Outlet />
+			<SiteFooter categories={categories} />
+		</MotionConfig>
+	);
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {

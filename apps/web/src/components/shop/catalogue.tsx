@@ -1,9 +1,11 @@
 import { Form, useSearchParams } from 'react-router';
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 import type { Category, ProductListItem } from '@/api/ecommerce-api';
 import { ProductGrid } from '@/components/product-grid';
 import { Search } from 'lucide-react';
 import { getChildCategories, getRootCategories, parseCategory, productMatchesCategory } from '@/lib/category-hierarchy';
+import { EASE_PREMIUM } from '@/components/motion-primitives';
 
 export function Catalogue({ products, categories = [], error }: { products: ProductListItem[]; categories?: Category[]; error?: boolean }) {
 	const [params, setParams] = useSearchParams();
@@ -31,7 +33,12 @@ export function Catalogue({ products, categories = [], error }: { products: Prod
 	const parentTitle = currentNode?.parentTitle ?? (roots.some(root => root.title === category) ? category : null);
 	const children = parentTitle ? getChildCategories(categories, parentTitle) : [];
 
-	return <main className="section-rail catalogue">
+	return <motion.main
+		className="section-rail catalogue"
+		initial={{ opacity: 0, y: 12 }}
+		animate={{ opacity: 1, y: 0 }}
+		transition={{ duration: 0.4, ease: EASE_PREMIUM }}
+	>
 		<p className="eyebrow">YOUR NEXT EVERYDAY FAVOURITE</p>
 		<h1>{category === 'All' ? 'The full edit.' : `${category}.`}</h1>
 		<p>Care for yourself. Dress for you. Find it all here.</p>
@@ -48,5 +55,5 @@ export function Catalogue({ products, categories = [], error }: { products: Prod
 		<Form className="catalogue-search"><Search size={18}/><input aria-label="Search collection" name="q" defaultValue={query} key={query} placeholder="Search products…"/>{category !== 'All' && <input type="hidden" name="category" value={category}/> }<button type="submit">Search ↗</button></Form>
 		<p className="result-count">{list.length} essentials {query && `matching “${query}”`}</p>
 		{error ? <p role="status">The store is temporarily unavailable. Please try again shortly.</p> : list.length ? <ProductGrid products={list} categories={categories}/> : <div className="empty-state"><h2>No finds just yet.</h2><p>Try a different search or explore the whole edit.</p><button className="button" onClick={() => setParams({})}>Show all products</button></div>}
-	</main>;
+	</motion.main>;
 }

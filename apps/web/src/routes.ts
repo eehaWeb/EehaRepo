@@ -17,5 +17,8 @@ export default [
 	route('api/shadowfax/track/:awb?', 'routes/api.shadowfax.track.ts'),
 	route('api/shadowfax/shipments', 'routes/api.shadowfax.shipments.ts'),
 	route('api/shadowfax/webhook', 'routes/api.shadowfax.webhook.ts'),
+	route('api/razorpay/order', 'routes/api.razorpay.order.ts'),
+	route('api/razorpay/verify', 'routes/api.razorpay.verify.ts'),
+	route('api/razorpay/webhook', 'routes/api.razorpay.webhook.ts'),
 	route('api/*', 'routes/api.$.ts'),
 ] satisfies RouteConfig;
