@@ -1115,6 +1115,7 @@ p {
 .help-content section {
   border-top: 2px solid hsl(var(--border));
   padding: 25px 0;
+  scroll-margin-top: 110px;
 }
 
 .help-content summary {
@@ -1285,6 +1286,226 @@ p {
 
 .account-empty {
   max-width: 100%;
+}
+
+.delivery-box {
+  margin-top: 20px;
+  padding: 16px 18px;
+  border: 2px solid hsl(var(--border));
+  border-radius: 1.2rem;
+  background: #fff;
+}
+
+.delivery-box-compact {
+  margin: 16px 0 4px;
+  padding: 14px;
+  background: hsl(var(--card));
+}
+
+.delivery-box-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: hsl(var(--foreground));
+  margin-bottom: 12px;
+}
+
+.delivery-box-head svg {
+  color: hsl(var(--primary));
+  flex-shrink: 0;
+}
+
+.pincode-form,
+.tracker-form {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.pincode-input-wrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 2px solid hsl(var(--border));
+  border-radius: 999px;
+  padding: 8px 14px;
+  background: #fff;
+}
+
+.pincode-input-wrap svg {
+  color: hsl(var(--muted-foreground));
+  flex-shrink: 0;
+}
+
+.pincode-input-wrap input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+}
+
+.pincode-input-wrap input:focus {
+  outline: none;
+}
+
+.pincode-button,
+.cart-summary .pincode-button {
+  width: auto;
+  margin-top: 0;
+  min-height: 40px;
+  padding: 8px 18px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.delivery-feedback {
+  margin: 10px 0 0;
+}
+
+.delivery-result {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: .9rem;
+  background: hsl(var(--muted));
+}
+
+.delivery-result-unavailable {
+  background: #fff5f5;
+  border: 1px solid #f5c2c2;
+}
+
+.delivery-result-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 800;
+  color: hsl(var(--foreground));
+}
+
+.delivery-result-title svg {
+  color: #1c8c58;
+  flex-shrink: 0;
+}
+
+.delivery-result-meta {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: hsl(var(--muted-foreground));
+}
+
+.tracker-panel {
+  margin-top: 14px;
+}
+
+.tracker-panel-compact {
+  margin-top: 8px;
+}
+
+.tracking-card {
+  margin-top: 18px;
+  padding: 18px;
+  border: 2px solid hsl(var(--border));
+  border-radius: 1.25rem;
+  background: #fff;
+}
+
+.tracking-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.tracking-card-head .eyebrow {
+  color: hsl(var(--primary));
+  margin-bottom: 4px;
+}
+
+.tracking-card-head h3 {
+  margin: 0;
+  font-size: 18px;
+  font-family: 'Nunito', sans-serif;
+}
+
+.tracking-pill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: hsl(var(--secondary));
+  font-size: 11px;
+  font-weight: 800;
+  color: hsl(var(--foreground));
+  white-space: nowrap;
+}
+
+.tracking-timeline {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.tracking-timeline li {
+  display: grid;
+  grid-template-columns: 12px 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.tracking-dot {
+  width: 10px;
+  height: 10px;
+  margin-top: 5px;
+  border-radius: 999px;
+  background: hsl(var(--primary));
+}
+
+.tracking-timeline strong {
+  display: block;
+  font-size: 13px;
+}
+
+.tracking-timeline p {
+  margin: 2px 0;
+  font-size: 12px;
+  color: hsl(var(--muted-foreground));
+}
+
+.tracking-timeline time {
+  font-size: 11px;
+  font-weight: 700;
+  color: hsl(var(--muted-foreground));
+}
+
+.order-delivery {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed hsl(var(--border));
+  font-size: 12px;
+  color: hsl(var(--muted-foreground));
+}
+
+.order-track-toggle {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
 }
 @media (min-width: 1500px) {
   .hero {
@@ -1528,6 +1749,10 @@ p {
   .cart-line img {
     width: 80px;
     height: 100px;
+  }
+
+  .tracker-form {
+    flex-direction: column;
   }
 }
 

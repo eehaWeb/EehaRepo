@@ -34,6 +34,9 @@ type Pages = {
   "/help": {
     params: {};
   };
+  "/track": {
+    params: {};
+  };
   "/account": {
     params: {};
   };
@@ -46,6 +49,22 @@ type Pages = {
   "/api/health": {
     params: {};
   };
+  "/api/shadowfax/serviceability/:pincode": {
+    params: {
+      "pincode": string;
+    };
+  };
+  "/api/shadowfax/track/:awb?": {
+    params: {
+      "awb"?: string;
+    };
+  };
+  "/api/shadowfax/shipments": {
+    params: {};
+  };
+  "/api/shadowfax/webhook": {
+    params: {};
+  };
   "/api/*": {
     params: {
       "*": string;
@@ -56,7 +75,7 @@ type Pages = {
 type RouteFiles = {
   "root.tsx": | {
     id: "root";
-    page: "/" | "/shop" | "/product/:handle" | "/cart" | "/checkout/success" | "/checkout/cancelled" | "/help" | "/account" | "/sitemap.xml" | "/robots.txt" | "/api/health" | "/api/*";
+    page: "/" | "/shop" | "/product/:handle" | "/cart" | "/checkout/success" | "/checkout/cancelled" | "/help" | "/track" | "/account" | "/sitemap.xml" | "/robots.txt" | "/api/health" | "/api/shadowfax/serviceability/:pincode" | "/api/shadowfax/track/:awb?" | "/api/shadowfax/shipments" | "/api/shadowfax/webhook" | "/api/*";
   };
   "routes/home.tsx": | {
     id: "routes/home";
@@ -86,6 +105,10 @@ type RouteFiles = {
     id: "routes/help";
     page: | "/help";
   };
+  "routes/track.tsx": | {
+    id: "routes/track";
+    page: | "/track";
+  };
   "routes/account.tsx": | {
     id: "routes/account";
     page: | "/account";
@@ -102,6 +125,22 @@ type RouteFiles = {
     id: "routes/api.health";
     page: | "/api/health";
   };
+  "routes/api.shadowfax.serviceability.ts": | {
+    id: "routes/api.shadowfax.serviceability";
+    page: | "/api/shadowfax/serviceability/:pincode";
+  };
+  "routes/api.shadowfax.track.ts": | {
+    id: "routes/api.shadowfax.track";
+    page: | "/api/shadowfax/track/:awb?";
+  };
+  "routes/api.shadowfax.shipments.ts": | {
+    id: "routes/api.shadowfax.shipments";
+    page: | "/api/shadowfax/shipments";
+  };
+  "routes/api.shadowfax.webhook.ts": | {
+    id: "routes/api.shadowfax.webhook";
+    page: | "/api/shadowfax/webhook";
+  };
   "routes/api.$.ts": | {
     id: "routes/api.$";
     page: | "/api/*";
@@ -117,9 +156,14 @@ type RouteModules = {
   "routes/checkout.success": typeof import("./src/routes/checkout.success.tsx");
   "routes/checkout.cancelled": typeof import("./src/routes/checkout.cancelled.tsx");
   "routes/help": typeof import("./src/routes/help.tsx");
+  "routes/track": typeof import("./src/routes/track.tsx");
   "routes/account": typeof import("./src/routes/account.tsx");
   "routes/sitemap.xml": typeof import("./src/routes/sitemap.xml.ts");
   "routes/robots.txt": typeof import("./src/routes/robots.txt.ts");
   "routes/api.health": typeof import("./src/routes/api.health.ts");
+  "routes/api.shadowfax.serviceability": typeof import("./src/routes/api.shadowfax.serviceability.ts");
+  "routes/api.shadowfax.track": typeof import("./src/routes/api.shadowfax.track.ts");
+  "routes/api.shadowfax.shipments": typeof import("./src/routes/api.shadowfax.shipments.ts");
+  "routes/api.shadowfax.webhook": typeof import("./src/routes/api.shadowfax.webhook.ts");
   "routes/api.$": typeof import("./src/routes/api.$.ts");
 };

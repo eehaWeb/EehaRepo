@@ -7,7 +7,7 @@ type SitemapEntry = {
 	lastmod?: string;
 };
 
-const STATIC_PATHS = ['/', '/shop', '/help'];
+const STATIC_PATHS = ['/', '/shop', '/help', '/track'];
 
 function escapeXml(value: string): string {
 	return value

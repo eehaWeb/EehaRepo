@@ -3,6 +3,18 @@ import { Link, useSearchParams } from 'react-router';
 import { useAuth } from '@/hooks/use-auth';
 import { usePocketbaseRecords } from '@/hooks/use-pocketbase-records';
 import { pocketbaseClient as pb } from '@/lib/pocketbase-client';
+import { ShipmentTracker } from '@/components/delivery/shipment-tracker';
+
+type OrderSummary = {
+	orderReference: string;
+	status: string;
+	items: Array<{ title: string; quantity: number }>;
+	totalInCents: number;
+	currencyCode: string;
+	created: string;
+	trackingNumber?: string;
+	deliveryPartner?: string;
+};
 
 export function ShopperAccount() {
 	const auth = useAuth();
@@ -10,7 +22,8 @@ export function ShopperAccount() {
 	const [mode, setMode] = useState<'login' | 'signup' | 'reset'>('login');
 	const [busy, setBusy] = useState(false);
 	const [message, setMessage] = useState('');
-	const [localOrders, setLocalOrders] = useState<Array<{ orderReference: string; status: string; items: Array<{ title: string; quantity: number }>; totalInCents: number; currencyCode: string; created: string }>>([]);
+	const [trackingOrder, setTrackingOrder] = useState<string | null>(null);
+	const [localOrders, setLocalOrders] = useState<OrderSummary[]>([]);
 	const section = params.get('section') === 'orders' ? 'orders' : 'account';
 	const fav = usePocketbaseRecords('wishlist', { enabled: auth.isAuthed, sort: '-created' });
 	const orders = usePocketbaseRecords('orders', {
@@ -48,13 +61,15 @@ export function ShopperAccount() {
 				<div className="section-heading"><h2>Previous orders.</h2><Link to="/shop" className="text-link">Keep shopping ↗</Link></div>
 				{orders.isLoading ? <p role="status">Loading your orders…</p> : <>
 					{(() => {
-						const pbOrders = orders.records.map(record => ({
+						const pbOrders: OrderSummary[] = orders.records.map(record => ({
 							orderReference: String(record.order_reference),
-							status: String(record.status || 'Confirmed'),
+							status: String(record.shipment_status || record.status || 'Confirmed'),
 							items: Array.isArray(record.items) ? record.items as Array<{ title: string; quantity: number }> : [],
 							totalInCents: Number(record.total_cents || 0),
 							currencyCode: String(record.currency_code || 'INR'),
 							created: String(record.created),
+							trackingNumber: String(record.tracking_number || record.awb || '').trim() || undefined,
+							deliveryPartner: String(record.delivery_partner || 'Shadowfax'),
 						}));
 						const combined = [...pbOrders, ...localOrders].filter((order, index, all) => all.findIndex(item => item.orderReference === order.orderReference) === index);
 						if (!combined.length) return <div className="empty-state account-empty"><h2>No orders yet.</h2><p>When you complete a purchase, it will appear here.</p><Link className="button" to="/shop">Explore the collection</Link></div>;
@@ -62,6 +77,28 @@ export function ShopperAccount() {
 							<div className="order-card-head"><div><p className="eyebrow">{order.orderReference}</p><h3>{order.status}</h3></div><time>{new Date(order.created).toLocaleDateString('en-IN', { timeZone: 'UTC', year: 'numeric', month: 'short', day: 'numeric' })}</time></div>
 							<div className="order-items">{order.items.map((item, index) => <p key={`${order.orderReference}-${index}`}><span>{item.quantity} × {item.title}</span></p>)}</div>
 							<p className="order-total"><span>Total</span><strong>{order.currencyCode === 'INR' ? '₹' : `${order.currencyCode} `}{(order.totalInCents / 100).toFixed(2)}</strong></p>
+							<div className="order-delivery">
+								<span>
+									Delivery partner: <strong>{order.deliveryPartner || 'Shadowfax'}</strong>
+									{order.trackingNumber ? ` · AWB ${order.trackingNumber}` : ' · Tracking updates when dispatched'}
+								</span>
+								{order.trackingNumber ? (
+									<button
+										type="button"
+										className="text-link order-track-toggle"
+										onClick={() => setTrackingOrder(trackingOrder === order.orderReference ? null : order.orderReference)}
+									>
+										{trackingOrder === order.orderReference ? 'Hide tracking' : 'Track live ↗'}
+									</button>
+								) : (
+									<Link className="text-link" to="/track">Track by AWB ↗</Link>
+								)}
+							</div>
+							{trackingOrder === order.orderReference && order.trackingNumber && (
+								<div style={{ marginTop: 14 }}>
+									<ShipmentTracker defaultAwb={order.trackingNumber} compact />
+								</div>
+							)}
 						</article>)}</div>;
 					})()}
 				</>}
