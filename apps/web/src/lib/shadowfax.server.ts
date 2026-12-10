@@ -399,11 +399,14 @@ export async function createShadowfaxShipment(input: CreateShadowfaxShipmentInpu
 	}
 
 	const pickupName = process.env.SHADOWFAX_PICKUP_NAME?.trim() || 'Eeha';
-	const pickupContact = process.env.SHADOWFAX_PICKUP_CONTACT?.trim() || '';
+	const pickupContact =
+		process.env.SHADOWFAX_PICKUP_CONTACT?.trim() || process.env.SHADOWFAX_PICKUP_PHONE?.trim() || '';
 	const pickupAddress = process.env.SHADOWFAX_PICKUP_ADDRESS?.trim() || '';
 	const pickupCity = process.env.SHADOWFAX_PICKUP_CITY?.trim() || '';
 	const pickupState = process.env.SHADOWFAX_PICKUP_STATE?.trim() || '';
-	const pickupPincode = Number(process.env.SHADOWFAX_PICKUP_PINCODE?.trim() || 0);
+	const pickupPincode = Number(
+		process.env.SHADOWFAX_PICKUP_PINCODE?.trim() || process.env.SHADOWFAX_ORIGIN_PIN?.trim() || 0,
+	);
 
 	if (!pickupContact || !pickupAddress || !pickupCity || !pickupState || !pickupPincode) {
 		throw new Error('Shadowfax pickup warehouse details (SHADOWFAX_PICKUP_*) are not configured');
